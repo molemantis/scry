@@ -19,6 +19,16 @@ and degrades gracefully when they aren't.
 > Misuse Act in the UK). **Only run this against assets you own or are
 > authorized to assess.** See [Passive vs active](#passive-vs-active).
 
+## Example output
+
+<p align="center">
+  <img src="assets/scry-demo.svg" alt="scry sample output" width="820">
+</p>
+
+> Sample run against a fictional `example-shop.com`. All hostnames, IPs, and
+> ASNs are IETF reserved-for-documentation values (RFC 5737 / RFC 5398) — no
+> real company is depicted.
+
 ## What it does
 
 - **DNS** — A/AAAA/NS/MX/TXT/CNAME/SOA via `dig`

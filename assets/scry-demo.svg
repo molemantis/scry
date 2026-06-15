@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1227" viewBox="0 0 1000 1227" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5">
+<rect x="0" y="0" width="1000" height="1227" rx="10" fill="#1e1e2e"/>
+<rect x="0" y="0" width="1000" height="34" rx="10" fill="#181825"/>
+<rect x="0" y="20" width="1000" height="14" fill="#181825"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<text x="500.0" y="22" fill="#6b7280" text-anchor="middle" font-size="12">scry.py — infrastructure recon (sample data)</text>
+<text x="22.0" y="50" fill="#56b6c2" xml:space="preserve">╔══ scry: www.example-shop.com ══╗</text>
+<text x="22.0" y="88" fill="#56b6c2" xml:space="preserve">== Inferred providers ==</text>
+<text x="22.0" y="107" fill="#e5c07b" xml:space="preserve">  DNS              </text>
+<text x="176.4" y="107" fill="#98c379" xml:space="preserve">Cloudflare DNS</text>
+<text x="22.0" y="126" fill="#e5c07b" xml:space="preserve">  CDN / edge       </text>
+<text x="176.4" y="126" fill="#98c379" xml:space="preserve">Fastly (CDN), Fastly (CDN) [x-served-by]</text>
+<text x="22.0" y="145" fill="#e5c07b" xml:space="preserve">  Hosting          </text>
+<text x="176.4" y="145" fill="#98c379" xml:space="preserve">Fastly (CDN)</text>
+<text x="22.0" y="164" fill="#e5c07b" xml:space="preserve">  Email            </text>
+<text x="176.4" y="164" fill="#98c379" xml:space="preserve">Google Workspace</text>
+<text x="22.0" y="183" fill="#e5c07b" xml:space="preserve">  Web stack / CMS  </text>
+<text x="176.4" y="183" fill="#98c379" xml:space="preserve">Next.js (React), nginx</text>
+<text x="22.0" y="202" fill="#e5c07b" xml:space="preserve">  WAF              </text>
+<text x="176.4" y="202" fill="#98c379" xml:space="preserve">Cloudflare</text>
+<text x="22.0" y="240" fill="#56b6c2" xml:space="preserve">== IP ownership ==</text>
+<text x="22.0" y="259" fill="#d4d4d4" xml:space="preserve">  203.0.113.10       </text>
+<text x="192.7" y="259" fill="#6b7280" xml:space="preserve">AS64496 EXAMPLE-CDN [203.0.113.0/24 US]</text>
+<text x="22.0" y="297" fill="#56b6c2" xml:space="preserve">== HTTP ==</text>
+<text x="22.0" y="316" fill="#d4d4d4" xml:space="preserve">  status     200</text>
+<text x="22.0" y="335" fill="#d4d4d4" xml:space="preserve">  final url  https://www.example-shop.com/</text>
+<text x="22.0" y="354" fill="#e5c07b" xml:space="preserve">  redirect chain</text>
+<text x="22.0" y="373" fill="#6b7280" xml:space="preserve">    HTTP/1.1 301 Moved Permanently → https://www.example-shop.com/</text>
+<text x="22.0" y="392" fill="#6b7280" xml:space="preserve">    HTTP/2 200</text>
+<text x="22.0" y="411" fill="#e5c07b" xml:space="preserve">  notable headers</text>
+<text x="22.0" y="430" fill="#6b7280" xml:space="preserve">    server: </text>
+<text x="119.5" y="430" fill="#d4d4d4" xml:space="preserve">nginx</text>
+<text x="22.0" y="449" fill="#6b7280" xml:space="preserve">    x-served-by: </text>
+<text x="160.2" y="449" fill="#d4d4d4" xml:space="preserve">cache-fastly-edge</text>
+<text x="22.0" y="468" fill="#6b7280" xml:space="preserve">    strict-transport-security: </text>
+<text x="273.9" y="468" fill="#d4d4d4" xml:space="preserve">max-age=31536000; includeSubDomains</text>
+<text x="22.0" y="506" fill="#56b6c2" xml:space="preserve">== TLS certificate ==</text>
+<text x="22.0" y="525" fill="#e5c07b" xml:space="preserve">  subject  </text>
+<text x="111.4" y="525" fill="#d4d4d4" xml:space="preserve">CN=*.example-shop.com</text>
+<text x="22.0" y="544" fill="#e5c07b" xml:space="preserve">  issuer   </text>
+<text x="111.4" y="544" fill="#d4d4d4" xml:space="preserve">C=US, O=Let&#x27;s Encrypt, CN=R3</text>
+<text x="22.0" y="563" fill="#e5c07b" xml:space="preserve">  expires  </text>
+<text x="111.4" y="563" fill="#d4d4d4" xml:space="preserve">Sep 12 23:59:59 2026 GMT</text>
+<text x="22.0" y="601" fill="#56b6c2" xml:space="preserve">== Origin discovery (behind CDN) ==</text>
+<text x="22.0" y="620" fill="#6b7280" xml:space="preserve">  (18 extra hostnames mined from CT logs / cert SANs)</text>
+<text x="22.0" y="658" fill="#e5c07b" xml:space="preserve">  ▸ Likely WEB ORIGINS (direct backend, CDN-bypass risk)</text>
+<text x="22.0" y="677" fill="#98c379" xml:space="preserve">  ● origin-www.example-shop.com   198.51.100.20  </text>
+<text x="420.2" y="677" fill="#6b7280" xml:space="preserve">AS64500 EXAMPLE-HOSTING</text>
+<text x="22.0" y="696" fill="#e06c75" xml:space="preserve">      ⚠ EXPOSED: origin served the site directly (HTTP 200, 48210 bytes) — WAF/CDN bypassable</text>
+<text x="22.0" y="715" fill="#98c379" xml:space="preserve">  ● web1.example-shop.com         198.51.100.21  </text>
+<text x="420.2" y="715" fill="#6b7280" xml:space="preserve">AS64500 EXAMPLE-HOSTING</text>
+<text x="22.0" y="734" fill="#6b7280" xml:space="preserve">      origin not directly reachable</text>
+<text x="22.0" y="772" fill="#e5c07b" xml:space="preserve">  ▸ Other EXPOSED INFRASTRUCTURE (off-CDN, not the storefront)</text>
+<text x="22.0" y="791" fill="#e5c07b" xml:space="preserve">  ● vpn.example-shop.com          192.0.2.30   </text>
+<text x="404.0" y="791" fill="#6b7280" xml:space="preserve">[remote-access] AS64501 EXAMPLE-CORP</text>
+<text x="22.0" y="810" fill="#e5c07b" xml:space="preserve">  ● mail.example-shop.com         192.0.2.31   </text>
+<text x="404.0" y="810" fill="#6b7280" xml:space="preserve">[mail/ftp] Google Workspace</text>
+<text x="22.0" y="829" fill="#e5c07b" xml:space="preserve">  ● staging.example-shop.com      198.51.100.40  </text>
+<text x="420.2" y="829" fill="#6b7280" xml:space="preserve">[non-prod] AS64500 EXAMPLE-HOSTING</text>
+<text x="22.0" y="867" fill="#6b7280" xml:space="preserve">  ○ on CDN/edge (not origins): api, m, secure, www</text>
+<text x="22.0" y="905" fill="#56b6c2" xml:space="preserve">== Transit / backbone networks → origin-www.example-shop.com ==</text>
+<text x="22.0" y="924" fill="#6b7280" xml:space="preserve">  (roles are vantage-dependent: run from another location and the your-ISP end will differ)</text>
+<text x="22.0" y="943" fill="#6b7280" xml:space="preserve">  1. EXAMPLE-ISP-ACCESS          </text>
+<text x="290.2" y="943" fill="#6b7280" xml:space="preserve">[your ISP]</text>
+<text x="22.0" y="962" fill="#e5c07b" xml:space="preserve">  2. LEVEL3                      </text>
+<text x="290.2" y="962" fill="#6b7280" xml:space="preserve">[transit backbone]</text>
+<text x="22.0" y="981" fill="#98c379" xml:space="preserve">  3. EXAMPLE-HOSTING            </text>
+<text x="282.1" y="981" fill="#6b7280" xml:space="preserve">[target-side]</text>
+<text x="22.0" y="1019" fill="#56b6c2" xml:space="preserve">== Operating system (best-effort) ==</text>
+<text x="22.0" y="1038" fill="#e5c07b" xml:space="preserve">  ▸ origin backend (probed directly)</text>
+<text x="22.0" y="1057" fill="#98c379" xml:space="preserve">    Linux / Unix / macOS / BSD (initial TTL 64) </text>
+<text x="412.1" y="1057" fill="#6b7280" xml:space="preserve">(origin SSH banner, high confidence)</text>
+<text x="22.0" y="1076" fill="#6b7280" xml:space="preserve">    ssh: origin-www.example-shop.com: SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.4</text>
+<text x="22.0" y="1095" fill="#e5c07b" xml:space="preserve">  ▸ public host — CDN edge, not the real backend</text>
+<text x="22.0" y="1114" fill="#6b7280" xml:space="preserve">    Linux / Unix / macOS / BSD (initial TTL 64) (edge ping TTL=56, low confidence)</text>
+<text x="22.0" y="1152" fill="#56b6c2" xml:space="preserve">== Email security ==</text>
+<text x="22.0" y="1171" fill="#d4d4d4" xml:space="preserve">  SPF   </text>
+<text x="87.0" y="1171" fill="#98c379" xml:space="preserve">present</text>
+<text x="22.0" y="1190" fill="#d4d4d4" xml:space="preserve">  DMARC </text>
+<text x="87.0" y="1190" fill="#98c379" xml:space="preserve">present</text>
+</svg>

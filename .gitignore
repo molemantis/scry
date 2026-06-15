@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Output / scratch
+*.json
+*.log
+scan-*.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
